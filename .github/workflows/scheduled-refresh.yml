@@ -104,11 +104,11 @@ jobs:
           if [ -n "$SOURCES_WARNING" ]; then
             body="$body
 
-**Warning:** $SOURCES_WARNING"
+          **Warning:** $SOURCES_WARNING"
           fi
           body="$body
 
-Review the diff and merge — this workflow never pushes to main directly."
+          Review the diff and merge — this workflow never pushes to main directly."
 
           gh pr create \
             --base main \

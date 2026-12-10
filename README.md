@@ -79,7 +79,7 @@ Bot decision-making (bounded need-bias pick scoring, trade evaluation, archetype
 
 Full scraper, normalization, and matching behavior is documented in [`docs/llds/etl-pipeline.md`](docs/llds/etl-pipeline.md). Sleeper sync behavior (connection flow, week-sweeping trade transactions, player matching, partial failures) is documented in [`docs/llds/sleeper-sync.md`](docs/llds/sleeper-sync.md).
 
-A weekly GitHub Actions workflow (`.github/workflows/scheduled-refresh.yml`) runs the ETL on a schedule, gates the result with `npm run etl:sanity-check` (fixed player/pick-count floors), and opens a PR with the refreshed `data/snapshot.json` for review rather than pushing to `main` directly. `workflow_dispatch` triggers an on-demand run. See [`docs/llds/etl-scheduling.md`](docs/llds/etl-scheduling.md).
+A weekly GitHub Actions workflow (`.github/workflows/scheduled-refresh.yml`) runs the ETL on a schedule, gates the result with `npm run etl:sanity-check` (fixed player/pick-count floors), and opens a PR with the refreshed `data/snapshot.json` for review rather than pushing to `main` directly. It dispatches CI for the refresh branch. `workflow_dispatch` triggers an on-demand refresh. See [`docs/llds/etl-scheduling.md`](docs/llds/etl-scheduling.md).
 
 `player-aliases.json` lives at the project root and lets you map scraper name variants onto a canonical player:
 

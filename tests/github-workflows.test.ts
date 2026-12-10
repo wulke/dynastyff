@@ -16,10 +16,20 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import fs from 'node:fs';
 import path from 'node:path';
+import { parseDocument } from 'yaml';
 
 function readWorkflow(relativePath: string): string {
   return fs.readFileSync(path.resolve(process.cwd(), relativePath), 'utf8');
 }
+
+// @spec DFF-SCHED-001
+test('GitHub Actions workflow files contain valid YAML', () => {
+  for (const name of fs.readdirSync(path.resolve(process.cwd(), '.github/workflows'))) {
+    if (!/\.ya?ml$/.test(name)) continue;
+    const document = parseDocument(readWorkflow(`.github/workflows/${name}`));
+    assert.deepEqual(document.errors, [], `${name} must parse as YAML`);
+  }
+});
 
 // @spec DFF-SCHED-001
 // @spec DFF-SCHED-002
@@ -85,6 +95,12 @@ test('scheduled-refresh workflow opens a PR rather than pushing to main, superse
   assert.ok(sanityIndex < diffIndex);
   assert.ok(diffIndex < supersedeIndex);
   assert.ok(supersedeIndex < openPrIndex);
+});
+
+// @spec DFF-SCHED-024
+test('CI accepts the scheduled refresh workflow dispatch', () => {
+  const workflow = readWorkflow('.github/workflows/ci.yml');
+  assert.match(workflow, /^on:\s*\n(?:(?: {2,}[^\n]*|\s*)\n)*?  workflow_dispatch:\s*(?:\{\})?\s*$/m);
 });
 
 // @spec DFF-SCHED-040
